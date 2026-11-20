@@ -6,15 +6,21 @@
 </head>
 <body>
 
-<div class="menu">
-    <a href="{{ route('tiket.index') }}">Tiket</a>
-    <span style="color:white;margin:0 15px">Login sebagai: {{ Auth::user()->name }} ({{ Auth::user()->role }})</span>
-    @if (Route::has('logout'))
-        <form method="POST" action="{{ route('logout') }}" style="display:inline">
-            @csrf
-            <button type="submit" style="background:none;border:none;color:white;cursor:pointer;font-size:16px">Logout</button>
-        </form>
-    @endif
+{{-- menu atas: Tiket di kiri, info login + Logout di kanan --}}
+<div class="menu" style="display:flex; align-items:center; justify-content:space-between;">
+    <div>
+        <a href="{{ route('tiket.index') }}">Tiket</a>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+        <span style="color:white">Login sebagai: {{ Auth::user()->name }} ({{ Auth::user()->role }})</span>
+        @if (Route::has('logout'))
+            <form method="POST" action="{{ route('logout') }}" style="margin:0">
+                @csrf
+                <button type="submit" style="background:white;color:#8b1a2b;border:none;padding:6px 14px;cursor:pointer;font-size:15px;font-weight:bold;border-radius:4px">Logout</button>
+            </form>
+        @endif
+    </div>
 </div>
 
 <div class="isi">
@@ -58,7 +64,7 @@
                       onsubmit="return confirm('Hapus tiket ini?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" style="background:none;border:none;color:#8b1a2b;cursor:pointer;padding:0">Hapus</button>
+                    <button type="submit" style="background:none;border:none;color:#8b1a2b;cursor:pointer;padding:0;font-size:inherit;text-decoration:underline">Hapus</button>
                 </form>
                 @else
                     {{-- tombol Beli hanya untuk peserta --}}
@@ -66,7 +72,7 @@
                      | <form method="POST" action="{{ route('tiket.beli', $row->id) }}" style="display:inline"
                            onsubmit="return confirm('Beli tiket ini?')">
                         @csrf
-                        <button type="submit" style="background:none;border:none;color:#8b1a2b;cursor:pointer;padding:0;font-weight:bold">Beli</button>
+                        <button type="submit" style="background:none;border:none;color:#8b1a2b;cursor:pointer;padding:0;font-weight:bold;font-size:inherit">Beli</button>
                     </form>
                     @else
                      | <span style="color:gray">Habis</span>
