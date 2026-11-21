@@ -70,8 +70,24 @@
             {{-- ===== KOLOM KIRI: data tiket ===== --}}
             <div>
                 <label class="judul">Event</label>
+                @php
+                    // daftar event diambil dari Modul A (tabel events)
+                    $daftarEvent = class_exists(\App\Models\Event::class)
+                        ? \App\Models\Event::orderBy('nama')->pluck('nama')->all()
+                        : [];
+
+                    // kalau belum ada event sama sekali, pakai daftar lama
+                    if (count($daftarEvent) == 0) {
+                        $daftarEvent = ['Workshop Laravel untuk Pemula', 'Seminar Karier Dunia IT', 'Workshop UI/UX Design'];
+                    }
+
+                    // saat edit: event lama tiket tetap ada di pilihan
+                    if ($tiket->event && !in_array($tiket->event, $daftarEvent)) {
+                        $daftarEvent[] = $tiket->event;
+                    }
+                @endphp
                 <select name="event">
-                    @foreach (['Workshop Laravel untuk Pemula', 'Seminar Karier Dunia IT', 'Workshop UI/UX Design'] as $p)
+                    @foreach ($daftarEvent as $p)
                         <option {{ old('event', $tiket->event) == $p ? 'selected' : '' }}>{{ $p }}</option>
                     @endforeach
                 </select>

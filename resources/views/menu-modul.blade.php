@@ -91,7 +91,7 @@
         @endif
 
         {{-- Modul D: Peserta --}}
-        @if (Route::has('peserta.index'))
+        @if (Route::has('peserta.index') && auth()->check() && auth()->user()->role === 'admin')
             <a href="{{ route('peserta.index') }}" class="{{ request()->routeIs('peserta.*') ? 'aktif' : '' }}">Peserta</a>
         @endif
     </div>

@@ -12,7 +12,10 @@
         <div class="kartu"><b>{{ $ringkasan['selesai'] }}</b>Selesai</div>
     </div>
 
-    <p><a class="tombol" href="{{ route('events.create') }}">+ Tambah Event</a></p>
+    {{-- tombol tambah hanya untuk admin --}}
+    @if (auth()->user()->role === 'admin')
+        <p><a class="tombol" href="{{ route('events.create') }}">+ Tambah Event</a></p>
+    @endif
 
     <form class="filter" method="GET" action="{{ route('events.index') }}">
         Cari: <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Nama event">
@@ -40,14 +43,19 @@
                 <td>{{ $event->kapasitas }}</td>
                 <td><span class="lencana lencana-{{ strtolower($event->status) }}">{{ $event->status }}</span></td>
                 <td>
-                    <a href="{{ route('events.show', $event) }}">Detail</a> |
-                    <a href="{{ route('events.edit', $event) }}">Edit</a> |
-                    <form class="inline" method="POST" action="{{ route('events.destroy', $event) }}"
-                          onsubmit="return confirm('Yakin hapus event ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button class="btn-hapus" type="submit">Hapus</button>
-                    </form>
+                    <a href="{{ route('events.show', $event) }}">Detail</a>
+
+                    {{-- Edit dan Hapus hanya untuk admin --}}
+                    @if (auth()->user()->role === 'admin')
+                        |
+                        <a href="{{ route('events.edit', $event) }}">Edit</a> |
+                        <form class="inline" method="POST" action="{{ route('events.destroy', $event) }}"
+                              onsubmit="return confirm('Yakin hapus event ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn-hapus" type="submit">Hapus</button>
+                        </form>
+                    @endif
                 </td>
             </tr>
         @empty
