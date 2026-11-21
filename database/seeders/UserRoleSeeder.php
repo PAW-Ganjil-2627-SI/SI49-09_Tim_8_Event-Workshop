@@ -11,7 +11,7 @@ class UserRoleSeeder extends Seeder
     {
         User::updateOrCreate(
             ['email' => 'admin@tiket.test'],
-            ['name' => 'Admin Tiket', 'password' => bcrypt('password'), 'role' => 'admin']
+            ['name' => 'Admin', 'password' => bcrypt('password'), 'role' => 'admin']
         );
 
         User::updateOrCreate(
