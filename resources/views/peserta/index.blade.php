@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peserta & Biodata - Telkom University</title>
+    <title>Peserta &amp; Biodata - Telkom University</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,14 +27,8 @@
 
 <body class="bg-neutral-200 text-neutral-900 font-sans antialiased min-h-screen">
 
-    <!-- NAVBAR -->
-    <header class="bg-maroon-600 text-white">
-        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center gap-8 text-base">
-            <a href="{{ route('peserta.index') }}" class="hover:underline">Peserta</a>
-            <span>Login sebagai: Admin Peserta (admin)</span>
-            <a href="{{ url('/logout') }}" class="hover:underline">Logout</a>
-        </div>
-    </header>
+    {{-- menu bersama semua modul (ganti navbar lama Modul D) --}}
+    @include('menu-modul')
 
     <!-- KONTEN -->
     <main class="max-w-5xl mx-auto px-4 py-8">
@@ -125,7 +119,7 @@
                         <select name="event_name" required class="w-full px-3 py-2.5 border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600">
                             <option value="">-- Pilih Event --</option>
                             <option value="Workshop Web Development" {{ (old('event_name', $peserta->event_name ?? '') == 'Workshop Web Development') ? 'selected' : '' }}>Workshop Web Development</option>
-                            <option value="Seminar AI & Data Science" {{ (old('event_name', $peserta->event_name ?? '') == 'Seminar AI & Data Science') ? 'selected' : '' }}>Seminar AI & Data Science</option>
+                            <option value="Seminar AI & Data Science" {{ (old('event_name', $peserta->event_name ?? '') == 'Seminar AI & Data Science') ? 'selected' : '' }}>Seminar AI &amp; Data Science</option>
                             <option value="UI/UX Design Masterclass" {{ (old('event_name', $peserta->event_name ?? '') == 'UI/UX Design Masterclass') ? 'selected' : '' }}>UI/UX Design Masterclass</option>
                         </select>
                     </div>
@@ -160,7 +154,7 @@
                         <thead class="bg-maroon-600 text-white">
                             <tr>
                                 <th class="px-3 py-2.5 border border-neutral-300">No</th>
-                                <th class="px-3 py-2.5 border border-neutral-300">Nama & Email</th>
+                                <th class="px-3 py-2.5 border border-neutral-300">Nama &amp; Email</th>
                                 <th class="px-3 py-2.5 border border-neutral-300">Instansi</th>
                                 <th class="px-3 py-2.5 border border-neutral-300">No. WhatsApp</th>
                                 <th class="px-3 py-2.5 border border-neutral-300">Event</th>
