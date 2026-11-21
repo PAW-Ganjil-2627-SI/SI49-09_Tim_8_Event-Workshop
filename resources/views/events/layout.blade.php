@@ -10,14 +10,7 @@
 </head>
 <body>
 
-    <div class="menu">
-        <div class="merek">
-            Telkom University
-            <small>Manajemen Event</small>
-        </div>
-
-        <a href="{{ route('events.index') }}">Event</a>
-    </div>
+    @include('menu-modul')
 
     <div class="isi">
         @if (session('success'))
