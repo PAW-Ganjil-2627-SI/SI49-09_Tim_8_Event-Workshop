@@ -19,7 +19,7 @@ Route::middleware('auth')->group(function () {
 
 });
 
-Route::resource('peserta', PesertaController::class)->parameters(['peserta' => 'peserta']);
+Route::resource('peserta', PesertaController::class)->parameters(['peserta' => 'peserta'])->middleware('ceklogin');
 
 
 require __DIR__.'/auth.php';
