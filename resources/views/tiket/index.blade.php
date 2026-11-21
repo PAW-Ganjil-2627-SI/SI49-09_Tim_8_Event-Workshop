@@ -6,10 +6,22 @@
 </head>
 <body>
 
-{{-- menu atas: Tiket di kiri, info login + Logout di kanan --}}
+{{-- menu atas: link modul di kiri, info login + Logout di kanan --}}
 <div class="menu" style="display:flex; align-items:center; justify-content:space-between;">
-    <div>
+    <div style="display:flex; align-items:center; gap:25px;">
+        {{-- link tiap modul, hanya muncul kalau route modulnya sudah ada --}}
+        @if (Route::has('events.index'))
+            <a href="{{ route('events.index') }}">Event</a>
+        @elseif (Route::has('event.index'))
+            <a href="{{ route('event.index') }}">Event</a>
+        @endif
+        @if (Route::has('pembicara.index'))
+            <a href="{{ route('pembicara.index') }}">Pembicara</a>
+        @endif
         <a href="{{ route('tiket.index') }}">Tiket</a>
+        @if (Route::has('peserta.index'))
+            <a href="{{ route('peserta.index') }}">Peserta</a>
+        @endif
     </div>
 
     <div style="display:flex; align-items:center; gap:20px;">
