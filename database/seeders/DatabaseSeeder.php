@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
 
             // ===== anggota menambah 1 baris seeder modulnya di bawah ini =====
             // EventSeeder::class,      // Modul A
-            // PembicaraSeeder::class,  // Modul B
+            PembicaraSeeder::class,   // Modul B
             // PesertaSeeder::class,    // Modul D
         ]);
 

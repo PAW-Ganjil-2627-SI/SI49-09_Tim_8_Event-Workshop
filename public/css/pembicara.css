@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    margin: 0;
+}
+
+/* menu atas warna merah */
+.menu {
+    background-color: #8b1a2b;
+    padding: 15px 30px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+/* kotak isi warna putih */
+.isi {
+    background-color: white;
+    width: 900px;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #8b1a2b;
+}
+
+/* tabel */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #aaaaaa;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #8b1a2b;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* form */
+input, select, textarea {
+    padding: 6px;
+    width: 300px;
+    max-width: 100%;
+    margin-bottom: 12px;
+}
+
+/* tombol */
+.tombol {
+    background-color: #8b1a2b;
+    color: white;
+    padding: 7px 14px;
+    border: none;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tombol-abu {
+    background-color: #777777;
+}
+
+a {
+    color: #8b1a2b;
+}
+
+/* tombol logout di menu atas dibuat mirip link */
+.menu form {
+    display: inline;
+}
+
+.menu button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* pesan error validasi */
+.error {
+    color: #8b1a2b;
+}
+
+/* isian riwayat institusi di form dibuat sebaris */
+.riwayat input {
+    width: 30%;
+}

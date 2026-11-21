@@ -25,3 +25,4 @@ Route::resource('peserta', PesertaController::class)->parameters(['peserta' => '
 require __DIR__.'/auth.php';
 require __DIR__.'/tiket.php';
 require __DIR__.'/webevent.php';
+require __DIR__.'/pembicara.php';
